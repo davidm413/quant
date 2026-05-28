@@ -27,3 +27,15 @@ Outputs:
 - `outputs/tsla_regimes.png`
 
 The script uses Public.com's `get_bars()` API, not yfinance.
+
+## Dry-run options team
+
+The safety MVP adds a dry-run Agno/Public.com options workflow. It can analyze a configurable symbol, generate options strategy proposals, review risk, optionally call Public.com's multi-leg preflight endpoint, and store dry-run tickets in a local SQLite journal under `data/`.
+
+```bash
+python run_options_team.py --symbol TSLA --dry-run --preflight
+python monitor_journal.py --symbol TSLA
+python learn_from_journal.py
+```
+
+The MVP never calls Public.com's live order-placement endpoint. Set `AGNO_MODEL_PROVIDER` and `AGNO_MODEL_ID` only if you want to instantiate the optional Agno team with a model provider; the core calculations remain deterministic Python.
